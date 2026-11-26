@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Study Results | Hybrid VAE–CTGAN</title>
+  <link rel="stylesheet" href="/study-results/assets/results.css?v=22">
+    <script defer src="/study-results/assets/results.js?v=45"></script>
+  <script src="/study-results/assets/backend-session.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/study-results"><span class="brand-mark">H</span><span>HYBRID<span class="brand-sub">Research workspace</span></span></a>
+    <div class="side-label">STUDY RESULTS</div>
+    <nav aria-label="Study objectives">
+      <button class="nav-button active" data-view="hybrid" aria-pressed="true"><span>02</span>Hybrid evaluation</button>
+      <button class="nav-button" data-view="comparison" aria-pressed="false"><span>03</span>Baseline comparison</button>
+    </nav>
+    <div class="side-note"><span class="live-dot"></span> Saved measurements<p>A separate view of your evaluation reports. Refreshing does not start training.</p></div>
+    <a class="studio-link" href="http://127.0.0.1:5000/" id="studio-link">↗ Open training studio</a>
+  </aside>
+  <main>
+    <header class="topbar"><span>RESEARCH / RESULTS EXPLORER</span><span class="read-only">Read-only viewer</span></header>
+    <div class="content">
+      <section class="intro">
+        <div><p class="eyebrow" id="eyebrow">OBJECTIVE 2 · MODEL EVALUATION</p><h1 id="view-title">How does the hybrid perform?</h1><p class="subtitle" id="view-description">Statistical fidelity, diversity, machine learning usability, and computational performance.</p></div>
+        <div class="actions"><button id="refresh" class="button">↻ Refresh results</button><button id="download-data" class="button primary" disabled>↓ Download CSV</button><button id="print" class="button">Print / PDF</button></div>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite">Loading saved evaluation reports…</div>
+      <section class="summary" aria-label="Result summary">
+        <div><span id="summary-model-label">Model evaluated</span><strong id="summary-model">Hybrid VAE–CTGAN</strong></div>
+        <div><span>Available measurements</span><strong id="summary-count">—</strong></div>
+        <div><span id="summary-rows-label">Real TSTR test rows</span><strong id="summary-rows">—</strong></div>
+        <div><span>Export formats</span><strong>PNG · SVG · CSV</strong></div>
+      </section>
+      <section id="dataset-preview" class="data-preview" hidden aria-labelledby="dataset-preview-title">
+        <div class="section-heading"><div><h2 id="dataset-preview-title">Before-and-after data</h2><p>All features are shown, with the first 5 and last 5 rows. Instance counts include every row.</p></div><label for="preview-model">Generated dataset <select id="preview-model"></select></label></div>
+        <div class="preview-counts"><div><span>BEFORE · REAL DATA</span><strong id="preview-real-count">—</strong><small>instances</small></div><div><span>AFTER · SYNTHETIC DATA</span><strong id="preview-synthetic-count">—</strong><small>instances</small></div></div>
+        <div class="preview-tables"><div><div class="preview-table-heading"><h3>Before · Real data</h3><div class="preview-actions"><button type="button" data-last-row="real">Go to last row</button><button type="button" data-download-dataset="real">↓ Download full CSV</button><button type="button" data-download-preview-image="real">↓ PNG image</button></div></div><div class="table-scroll"><table id="preview-real-table"><thead></thead><tbody></tbody></table></div></div><div><div class="preview-table-heading"><h3>After · Synthetic data</h3><div class="preview-actions"><button type="button" data-last-row="synthetic">Go to last row</button><button type="button" data-download-dataset="synthetic">↓ Download full CSV</button><button type="button" data-download-preview-image="synthetic">↓ PNG image</button></div></div><div class="table-scroll"><table id="preview-synthetic-table"><thead></thead><tbody></tbody></table></div></div></div>
+      </section>
+      <section id="hybrid-evaluation" class="evaluation-panel" aria-labelledby="evaluation-title">
+        <div class="evaluation-heading"><h2 id="evaluation-title">EVALUATION METRICS</h2><div class="download-buttons"><button data-evaluation-export="png" disabled aria-label="Download evaluation cards as PNG">PNG</button><button data-evaluation-export="svg" disabled aria-label="Download evaluation cards as SVG">SVG</button></div></div>
+        <p>Measured evaluation scores from your saved report. TSTR uses synthetic training data; TRTR uses real training data. Both are evaluated on held-out real test data.</p>
+        <div class="evaluation-legend"><span><i class="real-dot"></i> BARS: BLUE = REAL DATA</span><span><i class="synthetic-dot"></i> ORANGE = SYNTHETIC DATA</span></div>
+        <div id="evaluation-cards" class="evaluation-grid"></div>
+      </section>
+      <div class="toolbar"><div class="filters" role="group" aria-label="Metric category">
+        <button data-filter="all" class="selected" aria-pressed="true">All metrics</button>
+        <button data-filter="Statistical fidelity" aria-pressed="false">Fidelity</button>
+        <button data-filter="Diversity" aria-pressed="false">Diversity</button>
+        <button data-filter="Usability" aria-pressed="false">Usability</button>
+        <button data-filter="Computational performance" aria-pressed="false">Performance</button>
+      </div><span class="export-tip">Download each graph below</span></div>
+      <template id="performance-template">
+      <section id="system-performance" class="system-performance" aria-labelledby="performance-title">
+        <h2 id="performance-title">SYSTEM PERFORMANCE</h2>
+        <div class="download-buttons"><button data-performance-export="png" aria-label="Download system performance as PNG">PNG</button><button data-performance-export="svg" aria-label="Download system performance as SVG">SVG</button></div>
+        <div><span>EXECUTION TIME</span><strong id="perf-execution">--</strong></div>
+        <div><span>LATENCY</span><strong id="perf-latency">--</strong></div>
+        <div><span>MEMORY USAGE</span><strong id="perf-memory">--</strong></div>
+        <p>Latency = fit, generate and write time per row. Memory = peak RAM/GPU increase.</p>
+      </section>
+      </template>
+      <div id="charts" aria-live="polite"></div>
+      <section id="baseline-feature-charts" class="chart-section" hidden aria-labelledby="baseline-feature-charts-title">
+        <div class="section-heading"><h2 id="baseline-feature-charts-title">Per-feature baseline comparison</h2>
+          <label for="baseline-feature-model">Model <select id="baseline-feature-model"><option>Standard VAE</option><option>Standard GAN</option><option>Standard CTGAN</option><option>Hybrid VAE-CTGAN</option></select></label>
+        </div>
+        <p>Real data and the selected model’s mean, population variance, and pairwise correlation. Use the page controls to move through features.</p>
+        <div id="baseline-feature-chart-grid" class="chart-grid"></div>
+      </section>
+      <section id="baseline-feature-details" class="data-section" hidden aria-labelledby="baseline-feature-title">
+        <div class="section-heading"><h2 id="baseline-feature-title">Per-feature baseline statistics</h2><div class="download-buttons"><button id="download-baseline-feature-csv" disabled>↓ CSV</button><button id="download-baseline-feature-png" disabled>↓ PNG</button><button id="download-baseline-feature-svg" disabled>↓ SVG</button></div><span>Full real data compared with each generated dataset</span></div>
+        <div class="table-scroll"><table id="baseline-feature-table"><caption class="sr-only">Per-feature mean, variance and correlation for baseline models</caption><thead></thead><tbody></tbody></table></div>
+      </section>
+      <section class="data-section"><div class="section-heading"><h2>Metric values</h2><div class="download-buttons"><button data-table-export="png" disabled aria-label="Download metric values as PNG">PNG</button><button data-table-export="svg" disabled aria-label="Download metric values as SVG">SVG</button></div><span>Rounded for display · Full precision in CSV</span></div><div class="table-scroll"><table id="results-table"><caption class="sr-only">Study evaluation values</caption><thead></thead><tbody></tbody></table></div></section>
+      <section class="notes"><h2>Reading these results</h2><ul id="notes-list"></ul><p id="source-line"></p><p>Objective 1 is implemented in the training studio: fit the hybrid VAE–CTGAN and generate synthetic tabular data. This viewer presents the saved evidence for Objectives 2 and 3.</p></section>
+      <footer>HYBRID VAE–CTGAN <span>Study results · Export-ready figures</span></footer>
+    </div>
+  </main>
+</body>
+</html>

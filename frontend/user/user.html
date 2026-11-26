@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Data Studio</title>
+  <link rel="stylesheet" href="/shared/style.css?v=40">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script src="/results/backend-session.js" defer></script>
+</head>
+<body data-app-scope="user">
+
+  <header class="app-header">
+    <div class="nav-left">
+      <div class="logo-badge"><i data-lucide="cpu"></i></div>
+      <div class="title-container">
+        <h1 class="app-title">SYNTHETIC DATA STUDIO</h1>
+        <p class="app-subtitle">Secure generation workspace</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="status-dot"></span>WORKSPACE READY
+    </div>
+  </header>
+
+  <div class="app-body" style="flex-direction: column;">
+    <main class="main-content" style="padding: 2rem;">
+      <div class="content-container" style="max-width: 65rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
+
+        <div class="card welcome-hero-card" style="width: 100%; max-width: 55rem;">
+          <h2 class="hero-title">
+            Synthetic Data <br>
+            <span class="hero-gradient-text">Studio</span>
+          </h2>
+          
+          <div id="dynamic-content-box" style="min-height: 6rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2.5rem; width: 100%;">
+            <p class="hero-description" style="margin-bottom: 0;">
+              Upload a CSV dataset, run the hybrid engine, review the quality verdict, and download the generated synthetic data.
+            </p>
+          </div>
+          
+          <div class="hero-nav-box-container">
+            <a href="javascript:void(0)" onclick="changeTab('home')" id="nav-home" class="nav-box-btn active">Home</a>
+            <a href="javascript:void(0)" onclick="changeTab('about')" id="nav-about" class="nav-box-btn">About</a>
+            <a href="javascript:void(0)" onclick="changeTab('features')" id="nav-features" class="nav-box-btn">Features</a>
+            <a href="javascript:void(0)" onclick="changeTab('developers')" id="nav-developers" class="nav-box-btn">Developers</a>
+          </div>
+        </div>
+
+        <div id="trigger-action-block" style="text-align: center; margin-top: 1rem;">
+          <button class="btn-gradient" style="padding: 0.8rem 2.5rem; font-size: 0.9rem; cursor: pointer;" onclick="changeTab('generator')">
+            <i data-lucide="play-circle" class="icon-inline"></i> START GENERATING
+          </button>
+        </div>
+
+        <div id="generator-app-core" style="display: none; flex-direction: column; gap: 1.5rem; max-width: 55rem; width: 100%;">
+
+          <div class="card user-source-card">
+            <div class="section-label"><i data-lucide="route"></i><span>Choose How To Start</span></div>
+            <div class="user-source-options" role="radiogroup" aria-label="Data source">
+              <label class="user-source-option">
+                <input type="radio" name="user-data-source" value="upload" checked>
+                <span><strong>Upload my CSV</strong><small>Train a new model from your own dataset.</small></span>
+              </label>
+              <label class="user-source-option">
+                <input type="radio" name="user-data-source" value="schema">
+                <span><strong>Find data by field shape</strong><small>Enter field counts and view a matching sample.</small></span>
+              </label>
+              <label class="user-source-option">
+                <input type="radio" name="user-data-source" value="combine">
+                <span><strong>Combine datasets</strong><small>Choose features from multiple compatible datasets.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div id="user-upload-source-panel" class="card">
+            <div class="flex-row-between mb-medium">
+              <div class="section-label" style="margin-bottom: 0;">
+                <i data-lucide="upload"></i><span>Upload Dataset &amp; Train New Model</span>
+              </div>
+            </div>
+            <div class="upload-dropzone mb-medium">
+              <input id="file-input" type="file" accept=".csv">
+            </div>
+            <div class="dataset-info-box">
+              <div class="flex-row-between mb-medium" style="text-align: left;">
+                <span class="metric-label">Dataset File Selected:</span>
+                <span class="cyan-text font-mono" id="file-name-display">No file selected</span>
+              </div>
+              <div class="grid-4-cols">
+                <div class="metric-box">
+                  <span class="metric-label">Rows</span><span class="metric-value" id="val-rows">-</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Columns</span><span class="metric-value" id="val-cols">-</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Numerical</span><span class="metric-value" id="val-num">-</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Categorical</span><span class="metric-value" id="val-cat">-</span>
+                </div>
+              </div>
+              <label class="pretrained-row-count upload-row-count">Total synthetic rows to generate
+                <input id="upload-sample-count" type="number" min="1" step="1" placeholder="Enter row count" inputmode="numeric" aria-describedby="upload-sample-limit" required disabled>
+                <small id="upload-sample-limit">Choose a CSV, then enter a row count to enable Generate.</small>
+              </label>
+              <fieldset class="upload-data-treatment">
+                <legend>Data preparation</legend>
+                <label><input type="radio" name="upload-cleaning-mode" value="cleaned" checked> Clean data before generation</label>
+                <label><input type="radio" name="upload-cleaning-mode" value="original"> Use uploaded data as-is</label>
+                <small>Cleaning fills missing values, removes duplicate rows, and prepares fields for the model.</small>
+              </fieldset>
+            </div>
+            <div id="field-role-panel" class="upload-field-layout" hidden>
+              <div class="upload-field-heading">
+                <div>
+                  <div class="section-label" style="margin-bottom: 0.25rem;"><i data-lucide="list-checks"></i><span>Select Data Features</span></div>
+                  <p class="workflow-description">Choose the required Y target. X features are used for the quality test; every original field remains in the generated CSV.</p>
+                </div>
+                <p id="upload-field-status" class="pretrained-count-status" aria-live="polite"></p>
+              </div>
+              <div id="field-role-body" class="upload-format-result"></div>
+            </div>
+            <div class="admin-action-row"><span>Choose your row count above to enable generation.</span><button class="btn-gradient" id="btn-generate-data" disabled><i data-lucide="sparkles"></i> GENERATE DATA</button></div>
+          </div>
+
+          <div id="user-schema-source-panel" class="card schema-match-card" hidden>
+            <div class="section-label"><i data-lucide="scan-search"></i><span>Find Matching Dataset</span></div>
+            <p class="workflow-description">Choose a subject area and enter your minimum field requirements. Every catalog dataset meeting or exceeding all three counts will be shown.</p>
+            <div class="schema-match-form">
+              <label>Dataset category<select id="user-schema-category"><option value="all">All Domains</option><option value="agriculture">Agriculture</option><option value="ecommerce">E-commerce</option><option value="education">Education</option><option value="entertainment">Entertainment</option><option value="finance">Finance &amp; Lending</option><option value="healthcare">Healthcare</option><option value="weather_environment">Weather &amp; Environment</option></select></label>
+              <label>Numerical features<input id="user-schema-numerical" type="number" min="0" max="100" value="2"></label>
+              <label>Categorical features<input id="user-schema-categorical" type="number" min="0" max="100" value="7"></label>
+              <label>Target fields<input id="user-schema-targets" type="number" min="1" max="1" value="1"></label>
+              <button id="btn-find-schema-match" class="btn-gradient"><i data-lucide="search"></i> FIND DATASET</button>
+            </div>
+            <div id="schema-match-status" class="schema-match-status">Set the field counts, then search the catalog.</div>
+            <div id="schema-match-results" class="catalog-results" hidden></div>
+          </div>
+
+          <div id="user-combine-source-panel" class="card" hidden>
+            <section class="cross-dataset-builder" aria-labelledby="cross-builder-title">
+              <div class="section-label"><i data-lucide="combine"></i><span id="cross-builder-title">Combine features from different datasets</span></div>
+              <p class="workflow-description">Choose features from multiple datasets. Sources need compatible shared fields for matched rows; independent sources require an explicit choice.</p>
+              <div class="cross-builder-controls">
+                <label>Domain<select id="cross-domain"><option value="finance">Finance &amp; Lending</option><option value="__all__">All domains</option><option value="agriculture">Agriculture</option><option value="ecommerce">E-commerce</option><option value="education">Education</option><option value="entertainment">Entertainment</option><option value="healthcare">Healthcare</option><option value="weather_environment">Weather &amp; Environment</option></select></label>
+                <label>Dataset type<select id="cross-topic" aria-label="Dataset type"></select></label>
+                <label>Outcome dataset<select id="cross-base"></select></label>
+              </div>
+              <div class="cross-link-summary"><p id="cross-target-summary"></p><p id="cross-bridge-summary"></p></div>
+              <div class="cross-selection-panel"><strong>Selected fields</strong><div id="cross-selected-fields" aria-live="polite"></div></div>
+              <label class="cross-search-label">Find a dataset or feature<input id="cross-search" type="search" placeholder="Search the visible datasets"></label>
+              <p id="cross-catalog-count" class="cross-catalog-count"></p>
+              <div id="cross-fields" class="cross-field-list" aria-label="Datasets and their features"></div>
+              <p id="cross-status" class="pretrained-count-status" aria-live="polite">Loading the domain feature library...</p>
+              <label class="cross-independent-option"><input id="cross-allow-independent" type="checkbox"> Allow unrelated sources to be sampled independently (cross-dataset relationships will be unknown)</label>
+              <div class="cross-builder-controls cross-builder-actions">
+                <label>Total synthetic rows<input id="cross-count" type="number" min="1" step="1" value="100" inputmode="numeric"></label>
+                <button class="btn-gradient" id="cross-run" type="button" disabled>GENERATE COMBINED CSV</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="card user-generation-output" style="display: flex; align-items: center; justify-content: space-between; padding: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+              <div class="circular-progress" style="width: 3.5rem; height: 3.5rem;">
+                <svg viewBox="0 0 100 100">
+                  <circle class="track" cx="50" cy="50" r="40"></circle>
+                  <circle class="fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="progress-text" style="font-size: 0.75rem;">0%</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.25rem; text-align: left;">
+                <div id="lbl-run-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--cyan-color);"><i data-lucide="circle-dot" class="icon-small"></i> Ready for a dataset</div>
+                <div id="lbl-elapsed-time" style="font-size: 11px; color: var(--muted-color); font-family: 'JetBrains Mono', monospace;">Elapsed: 00:00</div>
+              </div>
+            </div>
+            <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted-color);">
+              <div>Status: <span id="lbl-model-status" style="color: #ffaa00; font-weight: bold;">IDLE</span></div>
+            </div>
+          </div>
+
+          <div id="user-friendly-panel" class="card quality-panel user-generation-output">
+            <div class="section-label"><i data-lucide="heart-handshake"></i><span>Data Quality Assessment (High-Level Verdict)</span></div>
+            <div class="quality-panel-grid">
+              <div class="quality-verdict-card">
+                <div id="user-verdict-icon" class="verdict-icon">
+                  <i data-lucide="help-circle" style="width: 2rem; height: 2rem;"></i>
+                </div>
+                <div>
+                  <h3 class="verdict-title">OVERALL QUALITY VERDICT: <span id="user-verdict-text">READY FOR A DATASET</span></h3>
+                  <p id="user-verdict-desc" class="verdict-desc">Generate a dataset to receive a clear quality assessment and downloadable results.</p>
+                </div>
+              </div>
+              <div class="grid-4-cols" style="gap: 1rem;">
+                <div class="quality-metric-card">
+                  <div class="quality-metric-heading cyan-text"><i data-lucide="list-checks"></i><strong>Category-Distribution Similarity</strong></div>
+                  <p id="user-explain-categorical" class="quality-metric-copy">No deployment session active.</p>
+                </div>
+                <div class="quality-metric-card">
+                  <div class="quality-metric-heading amber-text"><i data-lucide="brain-circuit"></i><strong>TSTR Accuracy</strong></div>
+                  <p class="metric-value" id="accuracy">—</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card user-generation-output">
+            <div class="section-label"><i data-lucide="chart-no-axes-column-increasing"></i><span>TSTR and TRTR Results</span></div>
+            <p class="section-description">Each metric shows synthetic-training (TSTR) and real-training (TRTR) scores together.</p>
+            <div id="tstr-trtr-comparison" class="tstr-trtr-chart" role="img" aria-label="TSTR and TRTR metric comparison"></div>
+          </div>
+
+          <div id="gwa-comparison-panel" class="card user-generation-output" style="display: none;">
+            <div class="section-label"><i data-lucide="columns-2"></i><span>Prediction with and without target-derived GWA</span></div>
+            <p class="section-description" id="gwa-comparison-note"></p>
+            <div class="table-wrapper"><table class="fit-comparison-table">
+              <thead><tr><th>Prediction task</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead>
+              <tbody>
+                <tr><td>Main TSTR: other student factors</td><td id="gwa-primary-accuracy">-</td><td id="gwa-primary-precision">-</td><td id="gwa-primary-recall">-</td><td id="gwa-primary-f1">-</td></tr>
+                <tr><td>GWA-assisted TSTR</td><td id="gwa-assisted-accuracy">-</td><td id="gwa-assisted-precision">-</td><td id="gwa-assisted-recall">-</td><td id="gwa-assisted-f1">-</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="card user-generation-output">
+            <div class="section-label"><i data-lucide="grid-2x2"></i><span>Confusion Matrices</span></div>
+            <p class="section-description">Both models predict the same real holdout rows. Rows show actual classes; columns show predicted classes. Diagonal cells are correct predictions.</p>
+            <p id="confusion-matrix-status" class="section-description" role="status">Generate a dataset to view the confusion matrices.</p>
+            <div class="preview-grid confusion-matrix-grid">
+              <section class="preview-panel" aria-labelledby="real-confusion-title">
+                <h3 id="real-confusion-title" class="chart-title">Real Data (TRTR)</h3>
+                <p class="chart-description">Train on real data, test on real holdout data.</p>
+                <div id="real-confusion-matrix" class="confusion-matrix-content"><p class="confusion-empty">No evaluation yet.</p></div>
+              </section>
+              <section class="preview-panel synth-theme" aria-labelledby="synthetic-confusion-title">
+                <h3 id="synthetic-confusion-title" class="chart-title purple-text">Synthetic Data (TSTR)</h3>
+                <p class="chart-description">Train on synthetic data, test on the same real holdout data.</p>
+                <div id="synthetic-confusion-matrix" class="confusion-matrix-content"><p class="confusion-empty">No evaluation yet.</p></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="card quality-panel user-generation-output">
+            <div class="section-label"><i data-lucide="activity"></i><span>Underfitting &amp; Overfitting Diagnosis</span></div>
+            <p class="section-description">100% TSTR alone does not mean overfitting. This panel reviews prediction gaps, distribution gaps and copying signals separately. Low similarity on both references can suggest underfitting.</p>
+            <div class="quality-verdict-card" style="margin-bottom: 1rem;">
+              <div><h3 class="verdict-title">FIT DIAGNOSIS: <span id="fitDiagnosisVerdict">Generate a dataset</span></h3><p id="fitDiagnosisDescription" class="verdict-desc">The diagnosis will appear after evaluation.</p></div>
+            </div>
+            <div class="table-wrapper">
+              <table class="fit-comparison-table">
+                <thead><tr><th>Metric</th><th>Train reference</th><th>Holdout reference</th><th>Gap</th></tr></thead>
+                <tbody>
+                  <tr><td>Statistical Fidelity</td><td id="trainingSimilarity">—</td><td id="holdoutSimilarity">—</td><td id="statisticalFidelityGap">—</td></tr>
+                  <tr><td>Raw TSTR F1-score</td><td id="trainingTstrF1">—</td><td id="holdoutTstrF1">—</td><td id="tstrF1Gap">—</td></tr>
+                  <tr><td>NND</td><td id="trainingNnd">—</td><td id="holdoutNnd">—</td><td id="nndGap">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="fitDiagnosisInterpretation" class="interpretation-grid" style="margin-top: 1rem;">
+              <div class="interpretation-item"><strong>How to read this</strong><span>Generate and evaluate data to receive a metric-by-metric interpretation.</span></div>
+            </div>
+          </div>
+
+          <div class="card user-generation-output">
+            <div class="section-label"><i data-lucide="table"></i><span>Results (Synthetic Dataset Preview)</span></div>
+            <div style="margin-bottom: 0.75rem; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--muted-color); text-align: left;">Generated Synthetic Count: <span id="user-generated-count" style="font-weight: bold; color: var(--cyan-color);">-</span> rows</div>
+            <div class="table-wrapper">
+              <table id="synthetic-preview-table">
+                <thead><tr></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="action-buttons">
+              <button id="btn-download-dataframe" type="button" class="btn-gradient download-ready-btn" aria-describedby="download-ready-note" disabled>
+                <i data-lucide="clock"></i> WAITING FOR RESULTS
+              </button>
+              <span id="download-ready-note" class="download-ready-note">The CSV download unlocks after generation reaches 100%.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="footer-text">
+          <p>Synthetic Data Studio · Powered by Hybrid VAE-CTGAN · 2026</p>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function changeTab(tabName) {
+      const contentBox = document.getElementById('dynamic-content-box');
+      const generator = document.getElementById('generator-app-core');
+      const actionBlock = document.getElementById('trigger-action-block');
+      
+      if (!contentBox) return;
+
+      const buttons = ['home', 'about', 'features', 'developers'];
+      buttons.forEach(b => {
+        const btn = document.getElementById('nav-' + b);
+        if (btn) btn.classList.remove('active');
+      });
+
+      if (tabName !== 'generator') {
+        if (generator) generator.style.display = 'none';
+        if (actionBlock) actionBlock.style.display = 'block';
+      }
+
+      if (tabName === 'home') {
+        document.getElementById('nav-home').classList.add('active');
+        contentBox.innerHTML = `<p class="hero-description" style="margin-bottom: 0;">An innovative computational platform engineered to simulate and expand datasets using advanced AI algorithms while preserving the mathematical privacy of the original information.</p>`;
+      } 
+      else if (tabName === 'about') {
+        document.getElementById('nav-about').classList.add('active');
+        contentBox.innerHTML = `<p class="hero-description" style="margin-bottom: 0; max-width: 44rem; text-align: center;">The <strong>Synthetic AI Generator</strong> is developed to address data scarcity in academic research. By fusing the architecture of Variational Autoencoders (VAE) and Conditional GANs (CTGAN), the core neural infrastructure learns real data distributions to simulate high-fidelity synthetic records with matching statistical parameters.</p>`;
+      } 
+      else if (tabName === 'features') {
+        document.getElementById('nav-features').classList.add('active');
+        contentBox.innerHTML = `
+          <div style="display: flex; gap: 1rem; width: 100%; max-width: 46rem; text-align: left;">
+            <div style="flex: 1; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem;">
+              <div style="color: var(--cyan-color); font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem;"><i data-lucide="shield-check" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Privacy</div>
+              <p style="font-size: 0.75rem; color: var(--muted-color); line-height: 1.4;">Ensures zero identity leakage within generated records.</p>
+            </div>
+            <div style="flex: 1; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem;">
+              <div style="color: #a78bfa; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem;"><i data-lucide="trending-up" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Expansion</div>
+              <p style="font-size: 0.75rem; color: var(--muted-color); line-height: 1.4;">Automatically doubles your original input dataset size.</p>
+            </div>
+            <div style="flex: 1; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem;">
+              <div style="color: #f59e0b; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem;"><i data-lucide="activity" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>Assessment</div>
+              <p style="font-size: 0.75rem; color: var(--muted-color); line-height: 1.4;">Translates metrics into high-level verbal metrics blocks.</p>
+            </div>
+          </div>`;
+      } 
+      else if (tabName === 'developers') {
+        document.getElementById('nav-developers').classList.add('active');
+        contentBox.innerHTML = `
+          <div style="display: flex; gap: 1.5rem; width: 100%; max-width: 44rem; text-align: left;">
+            <div style="flex: 1; background: rgba(8,8,24,0.6); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem; display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 2rem; height: 2rem; border-radius: 50%; background: rgba(0,229,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--cyan-color);"><i data-lucide="code" style="width:14px; height:14px;"></i></div>
+              <div><strong style="color: #fff; font-size: 0.85rem;">Lady Christaine Inigo</strong><p style="font-size: 0.7rem; color: var(--muted-color);">BSCS Researcher</p></div>
+            </div>
+            <div style="flex: 1; background: rgba(8,8,24,0.6); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem; display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 2rem; height: 2rem; border-radius: 50%; background: rgba(124,58,237,0.1); display: flex; align-items: center; justify-content: center; color: #a78bfa;"><i data-lucide="terminal" style="width:14px; height:14px;"></i></div>
+              <div><strong style="color: #fff; font-size: 0.85rem;">Ardel John Mangadap</strong><p style="font-size: 0.7rem; color: var(--muted-color);">BSCS Researcher</p></div>
+            </div>
+          </div>`;
+      } 
+      else if (tabName === 'generator') {
+        if (generator) generator.style.display = 'flex';
+        if (actionBlock) actionBlock.style.display = 'none';
+      }
+      
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
+  </script>
+  <script src="/shared/script.js?v=103"></script>
+</body>
+</html>

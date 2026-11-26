@@ -1,0 +1,792 @@
+{
+  "datasets": [
+    {
+      "dataset_file_name": "Crop_Recommendation.csv",
+      "dataset_name": "Crop Recommendation Dataset",
+      "description": "Crop recommendation records with soil nutrients, pH, temperature, humidity, rainfall and recommended crop.",
+      "rural_urban_classification": "Rural",
+      "rural_urban_basis": "Farm use suggests a rural context; no rural/urban field is present.",
+      "template_ids": [
+        "crop-recommendation-e15e3403"
+      ]
+    },
+    {
+      "dataset_file_name": "crop_yield_data.csv",
+      "dataset_name": "Crop Yield of a Farm",
+      "description": "Farm crop-yield observations with rainfall, soil quality, farm size, sunlight and fertilizer use.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "crop-yield-prediction-79ef9693"
+      ]
+    },
+    {
+      "dataset_file_name": "data_core.csv",
+      "dataset_name": "Crop and Soil DataSet",
+      "description": "Crop and soil observations with temperature, moisture, nutrients, soil type and fertilizer recommendation.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "crop-fertilizer-recommendation-4374d2a9"
+      ]
+    },
+    {
+      "dataset_file_name": "Advanced_IoT_Dataset.csv",
+      "dataset_name": "Advanced IoT Agriculture 2024",
+      "description": "Plant-growth measurements from an agriculture IoT dataset, including chlorophyll, leaf, root and biomass features.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "advanced-agricultural-iot-sensor-data-e4a7f663"
+      ]
+    },
+    {
+      "dataset_file_name": "IoTProcessed_Data.csv",
+      "dataset_name": "IoT Agriculture 2024",
+      "description": "Agriculture sensor readings with temperature, humidity, water level, NPK values and actuator states.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "smart-farming-iot-sensors-and-actuators-e40a371b"
+      ]
+    },
+    {
+      "dataset_file_name": "apple_quality.csv",
+      "dataset_name": "Apple Quality",
+      "description": "Apple samples scored for size, weight, sweetness, texture, ripeness, acidity and quality.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "apple-quality-5ef11b12"
+      ]
+    },
+    {
+      "dataset_file_name": "banana_quality_dataset.csv",
+      "dataset_name": "Banana Quality dataset",
+      "description": "Banana samples with variety, growing region, ripeness, sugar, firmness, size and quality category.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "banana-quality-5f2406e4"
+      ]
+    },
+    {
+      "dataset_file_name": "Dry Beans Dataset.csv",
+      "dataset_name": "Dry Bean Dataset",
+      "description": "Dry bean samples described by seed shape and size measurements for variety classification.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "dry-bean-classification-7b74828e"
+      ]
+    },
+    {
+      "dataset_file_name": "Farm Strategy Simulation and Crop Economics_season_timeline.csv",
+      "dataset_name": "Farm Strategy Simulation and Crop Economics",
+      "description": "Simulated farm season timeline with agents, land use, livestock, labor, cash and crop prices.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "farm-strategy-simulation-and-crop-economics-264faed2"
+      ]
+    },
+    {
+      "dataset_file_name": "season_timeline.csv",
+      "dataset_name": "Farm Strategy Simulation and Crop Economics",
+      "description": "Simulated farm season timeline with agents, land use, livestock, labor, cash and crop prices.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "farm-strategy-simulation-and-crop-economics-264faed2"
+      ]
+    },
+    {
+      "dataset_file_name": "Bakery.csv",
+      "dataset_name": "Bakery Sales Dataset (The Bread Basket, Edinburgh)",
+      "description": "Bakery transactions recording purchased items, date and time, and day type in Edinburgh.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "Bakery transactions are attributed to Edinburgh, a city.",
+      "template_ids": [
+        "bakery-sales-f5ac6008"
+      ]
+    },
+    {
+      "dataset_file_name": "bakery_sales_revised.csv",
+      "dataset_name": "Bakery Sales Dataset (Revised)",
+      "description": "Revised bakery transaction records with item, time of day and weekday or weekend label.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "Revised records are from the Edinburgh bakery dataset.",
+      "template_ids": [
+        "bakery-sales-46ca1479"
+      ]
+    },
+    {
+      "dataset_file_name": "Community.csv",
+      "dataset_name": "US Census Bureau - American Community Survey (Zip Codes)",
+      "description": "US census estimates by ZIP Code Tabulation Area, including employment and other community measures.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "ZIP Code Tabulation Areas span urban and rural US areas; no row-level type is provided.",
+      "template_ids": [
+        "jackjo999-assingment-7-4f4edad7"
+      ]
+    },
+    {
+      "dataset_file_name": "customer_shopping_behavior.csv",
+      "dataset_name": "Customer Shopping Behaviour Analysis",
+      "description": "Retail customer purchases with demographics, item category, amount, US state and shopping preferences.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "customer-shopping-behavior-8df8b43d"
+      ]
+    },
+    {
+      "dataset_file_name": "customers.csv",
+      "dataset_name": "E-Commerce Customer Behavior & Sales 2020–2026",
+      "description": "E-commerce customer profiles with country, demographics, membership, orders and spending.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "customer-orders-revenue-and-products-e5563545"
+      ]
+    },
+    {
+      "dataset_file_name": "Customer Orders Revenue and Products_orders.csv",
+      "dataset_name": "Customer Orders Revenue and Products (orders.csv)",
+      "description": "E-commerce order lines with products, quantities, discounts, shipping, tax and revenue.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "customer-orders-revenue-and-products-ba89e9f2"
+      ]
+    },
+    {
+      "dataset_file_name": "amazon_sales_2025_INR.csv",
+      "dataset_name": "Amazon Diwali Product Sales 2025",
+      "description": "Amazon product orders with date, category, sales in INR, payment, delivery status and state.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "amazon-india-sales-2025-a528495c"
+      ]
+    },
+    {
+      "dataset_file_name": "Courses.csv",
+      "dataset_name": "Online Course Student Engagement Metrics (HarvardX & MITx)",
+      "description": "Online course participation with registration, activity, certification and learner demographics.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "jackjo999-assingment-7-8b4d02d8"
+      ]
+    },
+    {
+      "dataset_file_name": "df.csv",
+      "dataset_name": "Predict Chargeback Frauds",
+      "description": "Payment transactions with card number, date, amount and chargeback outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "e-commerce-data-cab969db"
+      ]
+    },
+    {
+      "dataset_file_name": "retail_fraud_detection_100k.csv",
+      "dataset_name": "Retail Fraud Detection Dataset (100k Transactions)",
+      "description": "Retail transactions with payment, device, location, behavior indicators and fraud labels.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "retail-fraud-detection-50dd07e3"
+      ]
+    },
+    {
+      "dataset_file_name": "ecommerce_customer_behavior_dataset_v2.csv",
+      "dataset_name": "E-Commerce Customer Behavior Dataset v2",
+      "description": "E-commerce orders and customer behavior with city, products, spending, browsing and satisfaction.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "The City field names urban places, including Ankara and Istanbul.",
+      "template_ids": [
+        "e-commerce-customer-behavior-365d29a1"
+      ]
+    },
+    {
+      "dataset_file_name": "ecommerce_sales_analytics_5000.csv",
+      "dataset_name": "E-commerce Sales Analytics (5000 Records)",
+      "description": "E-commerce orders with region, product category, price, discount, delivery and revenue.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "e-commerce-sales-analytics-00420c3d"
+      ]
+    },
+    {
+      "dataset_file_name": "ecommerce_sales_data.csv",
+      "dataset_name": "E-Commerce Sales Data",
+      "description": "E-commerce sales records with product, region, quantity, sales and profit.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "e-commerce-sales-b09f0a36"
+      ]
+    },
+    {
+      "dataset_file_name": "ecommerce_transactions.csv",
+      "dataset_name": "E-Commerce Transactions Dataset",
+      "description": "E-commerce transactions with customer, country, product category, amount and payment method.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "e-commerce-transactions-1eeb0140"
+      ]
+    },
+    {
+      "dataset_file_name": "FMCG_2022_2024.csv",
+      "dataset_name": "FMCG Sales & Inventory Data 2022-2024",
+      "description": "FMCG sales and inventory by SKU, channel, region and date with prices, promotions and stock.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "fmcg-weekly-sales-forecasting-bafecdc3"
+      ]
+    },
+    {
+      "dataset_file_name": "Fraudulent_E-Commerce_Transaction_Data_2.csv",
+      "dataset_name": "Fraudulent E-Commerce Transactions",
+      "description": "E-commerce transactions with customer and address details, device, purchase amount and fraud label.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "fraudulent-e-commerce-transactions-77848498"
+      ]
+    },
+    {
+      "dataset_file_name": "global_ecommerce_sales.csv",
+      "dataset_name": "Global E-Commerce Sales Dataset",
+      "description": "Global e-commerce orders with country, region, product, sales, shipping cost and profit.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "global-e-commerce-sales-56826336"
+      ]
+    },
+    {
+      "dataset_file_name": "multilingual_mobile_app_reviews_2025.csv",
+      "dataset_name": "Multilingual Mobile App Reviews 2025",
+      "description": "Mobile app reviews with language, rating, app category, device and user country.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "multilingual-mobile-app-reviews-2025-776523db"
+      ]
+    },
+    {
+      "dataset_file_name": "orders.csv",
+      "dataset_name": "Superstore Sales Dataset (orders.csv)",
+      "description": "Superstore orders with customer, province, region, products, sales, shipping and profit.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": []
+    },
+    {
+      "dataset_file_name": "weekly_df_final_for_modeling.csv",
+      "dataset_name": "FMCG Sales Demand Forecasting (Weekly Processed Data)",
+      "description": "Weekly FMCG demand data by SKU, channel and region with stock, price, promotions and seasonality.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "fmcg-weekly-sales-forecasting-9c196dfb"
+      ]
+    },
+    {
+      "dataset_file_name": "df_weekly_MI-006_enriched.csv",
+      "dataset_name": "FMCG Enriched SKU Sales Forecasting (MI-006)",
+      "description": "Enriched weekly FMCG SKU demand data with stock, sales, promotions and calendar features.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "fmcg-weekly-sales-forecasting-44d9ff0a"
+      ]
+    },
+    {
+      "dataset_file_name": "ecommerce_customer_behavior_dataset.csv",
+      "dataset_name": "E-Commerce Customer Behavior Dataset",
+      "description": "E-commerce orders and customer behavior with city, products, spending, browsing and satisfaction.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "The City field names urban places, including Bursa and Istanbul.",
+      "template_ids": [
+        "e-commerce-customer-behavior-e30ccd62"
+      ]
+    },
+    {
+      "dataset_file_name": "disney_plus_titles.csv",
+      "dataset_name": "Disney+ Movies and TV Shows",
+      "description": "Disney+ title catalog with type, cast, country, release year, rating and genre.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "disney-plus-titles-a96809da"
+      ]
+    },
+    {
+      "dataset_file_name": "loan_sanction_train.csv",
+      "dataset_name": "Loan Prediction Dataset (Analytics Vidhya / Kaggle)",
+      "description": "Loan applications with applicant income, credit history, property area and approval outcome.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "Property_Area contains Rural, Urban and Semiurban values.",
+      "template_ids": [
+        "loan-sanction-prediction-ace2a973"
+      ]
+    },
+    {
+      "dataset_file_name": "Loan Eligibility Prediction.csv",
+      "dataset_name": "Loan Eligibility Prediction Dataset",
+      "description": "Loan eligibility records with borrower details, property area, credit history and loan status.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "Property_Area contains Rural, Urban and Semiurban values.",
+      "template_ids": [
+        "loan-eligibility-prediction-b68c6db3"
+      ]
+    },
+    {
+      "dataset_file_name": "loan_data.csv",
+      "dataset_name": "Loan Approval Prediction Dataset",
+      "description": "Loan applicants with demographics, income, home ownership, credit score and approval status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-applicant-data-8104e202"
+      ]
+    },
+    {
+      "dataset_file_name": "Loan Approval Prediction.csv",
+      "dataset_name": "Loan Approval Prediction (One-Hot Encoded)",
+      "description": "One-hot-encoded loan applicants with income, loan terms, credit score and approval status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-approval-prediction-f9d967ed"
+      ]
+    },
+    {
+      "dataset_file_name": "Loan Approval Dataset - 5_loan_approval_dataset.csv",
+      "dataset_name": "Loan Approval Dataset (CIBIL Score)",
+      "description": "Loan applications with dependents, income, CIBIL score, assets and approval status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-approval-dataset-5-5ca649c0"
+      ]
+    },
+    {
+      "dataset_file_name": "loan_approval_dataset.csv",
+      "dataset_name": "Loan Approval Prediction Dataset",
+      "description": "Loan applications with dependents, income, CIBIL score, assets and approval status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-approval-dataset-4836f7a2"
+      ]
+    },
+    {
+      "dataset_file_name": "1loan_approval.csv",
+      "dataset_name": "Loan Approval Classification Dataset",
+      "description": "Loan applications with income, credit score, requested amount and approval result.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-approval-dataset-2-b6b17415"
+      ]
+    },
+    {
+      "dataset_file_name": "loan_approval.csv",
+      "dataset_name": "Synthetic Loan Approval Dataset (Cities)",
+      "description": "Synthetic loan applications with city, income, credit score, employment and approval result.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "The synthetic city field contains named cities; urban is inferred from that field.",
+      "template_ids": [
+        "loan-approval-dataset-3-f39c9865"
+      ]
+    },
+    {
+      "dataset_file_name": "Credit.csv",
+      "dataset_name": "Bank Marketing / Credit Approval Dataset",
+      "description": "Bank marketing and credit records with borrower demographics, balance, housing and approval.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "credit-approval-2356607a"
+      ]
+    },
+    {
+      "dataset_file_name": "Loan new datset.csv",
+      "dataset_name": "Financial Risk & Loan Approval Dataset",
+      "description": "Loan application records with finances, employment, debt, credit behavior and risk outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "loan-approval-records-8477286f"
+      ]
+    },
+    {
+      "dataset_file_name": "LoanData_Preprocessed_v1.1.csv",
+      "dataset_name": "Bank Loan Default Prediction Dataset (Preprocessed)",
+      "description": "Preprocessed bank loan records with employment, income, debts and default outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "raw-and-preprocessed-loan-data-cda4d907"
+      ]
+    },
+    {
+      "dataset_file_name": "LoanData_Raw_v1.0.csv",
+      "dataset_name": "Bank Loan Default Prediction Dataset (Raw)",
+      "description": "Raw bank loan records with age, employment, income, debt and default outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "raw-and-preprocessed-loan-data-65ed03a2"
+      ]
+    },
+    {
+      "dataset_file_name": "train.csv",
+      "dataset_name": "Loan Prediction Problem Dataset (Analytics Vidhya / Kaggle)",
+      "description": "Loan applications with applicant income, credit history, property area and approval outcome.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "Property_Area contains Rural, Urban and Semiurban values.",
+      "template_ids": [
+        "loan-approval-train-and-test-2-d3ba22ce"
+      ]
+    },
+    {
+      "dataset_file_name": "Portuguese.csv",
+      "dataset_name": "Student Alcohol Consumption / Performance (Portuguese)",
+      "description": "Portuguese student records with school, urban or rural home address, family factors and grades.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "The address field contains U (urban) and R (rural).",
+      "template_ids": [
+        "math-and-portuguese-student-achievement-7eab3c15"
+      ]
+    },
+    {
+      "dataset_file_name": "student-por.csv",
+      "dataset_name": "Student Performance Data Set (UCI / student-por.csv)",
+      "description": "Portuguese student records with school, urban or rural home address, family factors and grades.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "The address field contains U (urban) and R (rural).",
+      "template_ids": [
+        "portuguese-student-performance-dd595c4a"
+      ]
+    },
+    {
+      "dataset_file_name": "dataset.csv",
+      "dataset_name": "Predict Students' Dropout and Academic Success",
+      "description": "Higher education students with admission, socioeconomic and academic factors and dropout or success outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "higher-education-dropout-and-graduation-6b5c1abf"
+      ]
+    },
+    {
+      "dataset_file_name": "students_dropout_academic_success.csv",
+      "dataset_name": "Students Dropout and Academic Success (dataset.csv variant)",
+      "description": "Higher education students with admission, socioeconomic and academic factors and dropout or success outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "student-dropout-and-academic-success-e07624ce"
+      ]
+    },
+    {
+      "dataset_file_name": "student_career_success_dataset.csv",
+      "dataset_name": "Student Career Success & Placement Dataset",
+      "description": "Student career and placement records with grades, skills, projects, internships and resume measures.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "student-career-success-e4c09483"
+      ]
+    },
+    {
+      "dataset_file_name": "student_performance.csv",
+      "dataset_name": "Student Performance Factors & Exam Scores",
+      "description": "Student performance records with study hours, attendance, family factors and exam outcomes.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "student-academic-performance-76dc3ea9"
+      ]
+    },
+    {
+      "dataset_file_name": "student_performance_dataset.csv",
+      "dataset_name": "Student Performance Factors & Exam Scores (Variant)",
+      "description": "Student performance records with study time, attendance, sleep, family factors and final grades.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "student-performance-7d1540ae"
+      ]
+    },
+    {
+      "dataset_file_name": "StudentPerformanceFactors.csv",
+      "dataset_name": "Student Performance Factors",
+      "description": "Student exam scores with study habits, attendance, resources, school type and family factors.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "student-performance-factors-3384ebe2"
+      ]
+    },
+    {
+      "dataset_file_name": "diabetes_risk_prediction_dataset.csv",
+      "dataset_name": "Diabetes Risk Prediction Dataset (Residence_Type: Urban & Rural)",
+      "description": "Patient risk records with clinical measures, lifestyle, rural or urban residence and diabetes risk.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "Residence_Type contains Rural and Urban values.",
+      "template_ids": [
+        "diabetes-risk-prediction-3-bdad8055"
+      ]
+    },
+    {
+      "dataset_file_name": "thyroid_cancer_risk_data.csv",
+      "dataset_name": "Thyroid Cancer Risk Prediction Dataset",
+      "description": "Thyroid cancer records with demographics, exposure, thyroid tests, nodule size and diagnosis.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "thyroid-cancer-risk-d40f1c12"
+      ]
+    },
+    {
+      "dataset_file_name": "cleaned_merged_heart_dataset.csv",
+      "dataset_name": "Heart Disease UCI (Cleaned & Merged)",
+      "description": "Cleaned heart disease cases with clinical measurements and disease outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "merged-heart-disease-data-76dacb67"
+      ]
+    },
+    {
+      "dataset_file_name": "healthcare_dataset.csv",
+      "dataset_name": "Healthcare Dataset (Hospital Admissions & Billing)",
+      "description": "Hospital admissions with patient demographics, condition, treatment, billing and test result.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "healthcare-patient-data-98ae7d03"
+      ]
+    },
+    {
+      "dataset_file_name": "heart_attack_prediction_dataset.csv",
+      "dataset_name": "Heart Attack Prediction Dataset",
+      "description": "Heart attack risk records with clinical, lifestyle and broad country-level geography.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "heart-attack-prediction-512c2073"
+      ]
+    },
+    {
+      "dataset_file_name": "NHIS_Vision_and_Eye_Health_Surveillance_20240501.csv",
+      "dataset_name": "CDC / NHIS Vision and Eye Health Surveillance",
+      "description": "NHIS vision and eye health surveillance estimates by year, topic, demographic group and geography.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "vision-and-eye-health-surveillance-bbc99521"
+      ]
+    },
+    {
+      "dataset_file_name": "processed-data.csv",
+      "dataset_name": "COVID-19 Symptoms and Severity Classification",
+      "description": "Encoded COVID-19 symptom and severity records with age group and gender indicators.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "processed-medical-data-1ba2feef"
+      ]
+    },
+    {
+      "dataset_file_name": "diabetes (1).csv",
+      "dataset_name": "Pima Indians Diabetes Database",
+      "description": "Diabetes screening records with pregnancies, glucose, blood pressure, BMI and outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "diabetes-diagnosis-7da7d47b"
+      ]
+    },
+    {
+      "dataset_file_name": "covid_related_disease_data.csv",
+      "dataset_name": "COVID-19 Related Disease Patient Records",
+      "description": "COVID-related patient records with region, symptoms, hospitalization, vaccination and recovery.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "covid-related-diseases-8207ed7e"
+      ]
+    },
+    {
+      "dataset_file_name": "CVD Dataset.csv",
+      "dataset_name": "Cardiovascular Disease (CVD) Risk Dataset",
+      "description": "Cardiovascular risk records with body measurements, blood pressure, laboratory values and risk level.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "cardiovascular-disease-da532ac9"
+      ]
+    },
+    {
+      "dataset_file_name": "Indian Liver Patient Dataset (ILPD).csv",
+      "dataset_name": "Indian Liver Patient Dataset (ILPD / UCI)",
+      "description": "Indian liver patient clinical results with age, sex, bilirubin, proteins and disease label.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "indian-liver-patient-dataset-3d31b78f"
+      ]
+    },
+    {
+      "dataset_file_name": "indian_liver_patient.csv",
+      "dataset_name": "Indian Liver Patient Dataset (Preprocessed / Renamed)",
+      "description": "Renamed Indian liver patient records with liver tests, age, sex and disease label.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "indian-liver-patients-216eea22"
+      ]
+    },
+    {
+      "dataset_file_name": "diabetes_dataset.csv",
+      "dataset_name": "Diabetes Healthcare Comprehensive Dataset",
+      "description": "Diabetes records with demographics, lifestyle, laboratory measures and diagnosis.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "diabetes-dataset-2219c1bd"
+      ]
+    },
+    {
+      "dataset_file_name": "EHR.csv",
+      "dataset_name": "eICU Collaborative Research Database / EHR Patient Stays",
+      "description": "ICU patient stays with admission details, hospital and ward identifiers, diagnoses and discharge status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "electronic-health-records-ec34e7a7"
+      ]
+    },
+    {
+      "dataset_file_name": "eye_cancer_patients.csv",
+      "dataset_name": "Eye Cancer Patient Records & Survival",
+      "description": "Eye cancer patient records with diagnosis, stage, treatment, outcome and survival time.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "eye-cancer-patients-28c83f1e"
+      ]
+    },
+    {
+      "dataset_file_name": "Health_Risk_Dataset.csv",
+      "dataset_name": "National Early Warning Score (NEWS) Health Risk Dataset",
+      "description": "Patient vital signs and National Early Warning Score features with a health risk level.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "health-risk-prediction-8fe8f380"
+      ]
+    },
+    {
+      "dataset_file_name": "heart_failure_clinical_records.csv",
+      "dataset_name": "Heart Failure Clinical Records Dataset (UCI / Chicco & Jurman)",
+      "description": "Heart failure clinical records with blood markers, ejection fraction, follow-up time and death event.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "heart-failure-clinical-records-6603b54b"
+      ]
+    },
+    {
+      "dataset_file_name": "hospital data analysis.csv",
+      "dataset_name": "Hospital Patient Care and Cost Analysis",
+      "description": "Hospital care records with condition, procedure, cost, length of stay and readmission.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "hospital-data-analysis-6714bb6b"
+      ]
+    },
+    {
+      "dataset_file_name": "kidney_dataset.csv",
+      "dataset_name": "Chronic Kidney Disease (CKD) Clinical Dataset",
+      "description": "Kidney disease cases with creatinine, BUN, GFR, urine output and CKD status.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "kidney-disease-d1c754dc"
+      ]
+    },
+    {
+      "dataset_file_name": "patient-records.csv",
+      "dataset_name": "Medical Cost Personal Datasets (Insurance / Patient Records)",
+      "description": "Medical insurance patient records with age, BMI, smoking, broad region and charges.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "patient-medical-records-4da19ca7"
+      ]
+    },
+    {
+      "dataset_file_name": "raw_merged_heart_dataset.csv",
+      "dataset_name": "Heart Disease UCI (Raw Merged Version)",
+      "description": "Raw merged heart disease cases with clinical measurements and disease outcome.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "merged-heart-disease-data-1e95eeb1"
+      ]
+    },
+    {
+      "dataset_file_name": "stroke_risk_prediction_dataset.csv",
+      "dataset_name": "Stroke Risk Prediction Dataset (Residence_Type: Urban & Rural)",
+      "description": "Patient risk records with clinical measures, lifestyle, rural or urban residence and stroke risk.",
+      "rural_urban_classification": "Mixed",
+      "rural_urban_basis": "Residence_Type contains Rural and Urban values.",
+      "template_ids": [
+        "stroke-risk-prediction-5b8bbb61"
+      ]
+    },
+    {
+      "dataset_file_name": "usa_rain_prediction_dataset_2024_2025.csv",
+      "dataset_name": "USA Rain Prediction Dataset 2024–2025 (20 Major US Metros)",
+      "description": "Weather observations and next-day rain labels for named major US metro areas.",
+      "rural_urban_classification": "Urban",
+      "rural_urban_basis": "Location contains named major US metro areas.",
+      "template_ids": [
+        "usa-rain-prediction-2024-2025-b435ea10"
+      ]
+    },
+    {
+      "dataset_file_name": "BD_weather.csv",
+      "dataset_name": "Bangladesh Weather Dataset (BMD Meteorological Stations)",
+      "description": "Bangladesh weather station observations with date, rainfall, sunshine, humidity and temperature.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "Station names are present, but rural/urban site type is not recorded.",
+      "template_ids": [
+        "combined-data-02e21f86"
+      ]
+    },
+    {
+      "dataset_file_name": "weather data classification.csv",
+      "dataset_name": "Weather Type Classification Dataset (Biomes: Inland, Mountain, Coastal)",
+      "description": "Weather type examples with wind, precipitation, clouds, season and inland, mountain or coastal setting.",
+      "rural_urban_classification": "Not Specified",
+      "rural_urban_basis": "No rural/urban field or reliable site type is recorded.",
+      "template_ids": [
+        "weather-classification-7d1613a4"
+      ]
+    }
+  ]
+}
