@@ -1,0 +1,143 @@
+paths:
+  raw_data: data/raw
+  user_raw_data: data/user_raw
+  dataset_file: dataset.csv
+  processed_data: data/processed
+  synthetic_data: data/synthetic
+  user_synthetic_data: data/user_synthetic
+  models_dir: models
+  user_models_dir: models/user
+  results_dir: results
+  user_results_dir: results/user
+model:
+  # Automatic hybrid settings use training rows, feature widths and hardware.
+  # Replace individual 'auto' values with numbers/lists to override them.
+  adaptive_training: true
+  adaptive_validation: true
+  adaptive_min_validation_rows: 50
+  adaptive_tensor_budget_mb: 32
+  hybrid_batch_size: auto
+  hybrid_inference_batch_size: auto
+  batch_size: 64
+  epochs: 100
+  baseline_gan_epochs: 150
+  baseline_ctgan_epochs: 100
+  latent_dim: 24
+  noise_dim: 64
+  synthetic_sample_multiplier: 5
+  vae_lr: 0.0005
+  baseline_vae_beta: 0.01
+  gan_lr: 0.0002
+  discriminator_steps: 2
+  hybrid_vae_beta: 0.001
+  hybrid_categorical_loss_weight: 1.0
+  hybrid_relationship_loss_weight: auto
+  hybrid_relationship_max_features: 256
+  hybrid_target_loss_weight: auto
+  hybrid_target_class_balance: auto
+  # Optional full-record minority exposure; enable only after validation.
+  # 0 keeps ordinary shuffling; 0.5 uses capped inverse-square-root sampling.
+  hybrid_vae_sampling_power: 0.0
+  hybrid_latent_dim: auto
+  # Require CUDA on this machine instead of silently falling back to CPU.
+  hybrid_device: cuda:0
+  hybrid_vae_epochs: auto
+  hybrid_vae_log_interval: 5
+  hybrid_vae_early_stopping: true
+  hybrid_vae_min_epochs: auto
+  hybrid_vae_hidden_dims: auto
+  hybrid_latent_multiplier: 0.75  
+  hybrid_min_latent_dim: 8
+  hybrid_ctgan_epochs: auto
+  hybrid_discriminator_steps: 3
+  hybrid_embedding_dim: auto
+  hybrid_target_conditioning: true
+  # Fast routine runs retain holdout calibration without extra generator fits.
+  # Full comparison/fold searches run in an isolated process after generation.
+  automatic_baseline_comparison: true
+  background_full_analysis: true
+  hybrid_decoder_conditioning: false
+  decoder_conditioning_validation: true
+  decoder_conditioning_cv_max_rows: 500
+  decoder_conditioning_cv_generation_repeats: 2
+  hybrid_generator_dim: auto
+  hybrid_discriminator_dim: auto
+  vae_dropout_rate: auto
+  vae_weight_decay: auto
+  hybrid_log_frequency: true
+  dependency_max_templates_per_class: 1024
+  early_stop_min_delta: 0.0001
+  clip_generated_numerics: true
+  quality_calibration: true
+  calibration_validation: true
+  calibration_validation_samples: 1000
+  calibration_validation_repeats: 2
+  calibration_validation_min_gain: 0.25
+  calibration_validation_confidence: 0.95
+  calibration_validation_max_class_recall_drop: 0.0
+  calibration_validation_min_class_rows: 5
+  small_data_cross_validation: true
+  # Keep independent validation rows for VAE early stopping, including small datasets.
+  small_data_use_training_pool: false
+  # Freeze validation-selected settings/epochs, then use all development rows.
+  # Optional: adds one fit. Disabled because the current survey experiment regressed.
+  refit_development_pool: false
+  refit_development_max_rows: 1000
+  small_data_cv_max_rows: 500
+  small_data_cv_generation_repeats: 2
+  # Enable together with calibration_validation and small_data_cross_validation
+  # only when intentionally running additional tuning fits.
+  small_data_cv_confirm_gain: false
+  small_data_cv_min_practical_gain: 5.0
+  # Optional frozen-decoder class-consistency objective; validation experiments
+  # improved label coherence, but did not support enabling it for TSTR by default.
+  hybrid_semantic_loss_weight: 0.0
+  hybrid_categorical_sampling: argmax
+  category_calibration_mode: confidence
+  target_aware_calibration: true
+  synthetic_target_distribution: observed
+  correlation_calibration: true
+  correlation_calibration_mode: preserve
+  correlation_calibration_strength: 0.35
+  correlation_calibration_tolerance: 0.025
+  max_target_classes: 12
+  dependency_calibration: true
+  dependency_donor_sampling: nearest
+  dependency_calibration_strength: 0.0
+  dependency_calibration_noise_scale: 0.15
+  prevent_exact_training_matches: true
+  training_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  calibration_quantiles: 201
+  calibration_noise_scale: 0.02
+  information_diagnostics: true
+  information_diagnostic_rows: 2000
+  patience: 10
+  random_seed: 42
+  min_rows_per_class: 15
+server:
+  host: 127.0.0.1
+  port: 5000
+cleaning:
+  enabled: true
+  drop_columns_missing_ratio: 0.95
+  numeric_inference_threshold: 0.9
+  drop_identifier_columns: true
+  identifier_unique_ratio: 0.9
+  drop_constant_columns: true
+  drop_duplicates: true
+  clip_numeric_outliers: false
+  outlier_iqr_multiplier: 3.0
+  drop_correlated_features: false
+  correlation_threshold: 0.95
+job_queue:
+  storage_root: data/job_store
+  public_max_upload_mb: 32
+  max_outstanding_per_session: 3
+  max_total_outstanding: 50
+  max_submissions_per_hour: 10
+  worker_poll_seconds: 2
+  worker_lease_seconds: 120
+  retention_hours: 72
+  cleanup_interval_seconds: 3600
